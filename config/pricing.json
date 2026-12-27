@@ -1,0 +1,7 @@
+{
+  "example-model": {
+    "inputUsdPerMillion": 1,
+    "outputUsdPerMillion": 2,
+    "thinkingUsdPerMillion": 2
+  }
+}

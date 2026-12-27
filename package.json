@@ -8,7 +8,15 @@
     "start": "node dist/main.js",
     "test:e2e": "npm run build && node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --testPathPatterns=e2e",
     "lint": "eslint src test && prettier --check src test",
-    "format": "prettier --write src test"
+    "format": "prettier --write src test",
+    "demo:validation": "npm run build && node scripts/demo.mjs validation",
+    "demo:concurrency": "npm run build && node scripts/demo.mjs concurrency",
+    "demo:hallucination": "npm run build && node scripts/demo.mjs hallucination",
+    "demo:benchmark": "npm run build && node scripts/demo.mjs benchmark",
+    "demo:bypass": "npm run build && node scripts/demo.mjs bypass",
+    "demo:cost": "npm run build && node scripts/cost.mjs",
+    "demo:evaluation": "npm run build && node evaluation/runner.mjs",
+    "demo:evaluation:live": "npm run build && node evaluation/runner.mjs --live"
   },
   "keywords": [],
   "author": "",

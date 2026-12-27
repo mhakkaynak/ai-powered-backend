@@ -85,3 +85,102 @@ The lifecycle test uses a two-second cache TTL and temporary keys. Stop the loca
 ## Implementation
 
 The API validates input with NestJS and validates generated and cached JSON with Zod. Cache keys incorporate normalized notes and relevant generation settings and contract versions. Cache hits do not extend the TTL. Concurrent misses can trigger multiple provider calls.
+
+## Presentation demos
+
+Build and run each experiment from the repository root. The scripts use mock AI and never call Gemini unless you explicitly run the live evaluation command.
+
+```sh
+npm run demo:validation
+npm run demo:hallucination
+npm run demo:cost
+npm run demo:evaluation
+npm run demo:bypass
+```
+
+For the cache experiments, start Redis first. Set `REDIS_URL` if using a different instance.
+
+```sh
+docker compose up -d redis
+npm run demo:concurrency
+npm run demo:benchmark
+```
+
+- **Validation** compares a valid fixture with an incomplete response.
+- **Hallucination** passes a deliberately false statement through the structural schema.
+- **Concurrency** sends ten simultaneous requests with 250 ms of simulated generation latency. The generation count shows how concurrent misses can cause a cache stampede.
+- **Benchmark** sends the same unique input twice and reports MISS and HIT response times. Timings depend on the machine.
+- **BYPASS** starts an isolated API instance with an unavailable Redis address.
+- **Cost** calculates a sample estimate using illustrative rates.
+
+The HTTP demos start and close their own local API instance on an ephemeral port. Cache demos create keys with unique inputs that expire according to the configured TTL.
+
+## Postman
+
+Import [the collection](postman/ai-powered-backend.postman_collection.json) and [the local environment](postman/local.postman_environment.json). Select **Local**, start the API, and run requests 01–08 in order. Request 05 creates a unique cache input for 06 and 08. Run 06 before the TTL expires and 08 after it expires. Request 09 requires the API to be started with an unavailable Redis URL, for example `REDIS_URL=redis://127.0.0.1:1 npm start`.
+
+## Token costs
+
+Set model-specific rates in [config/pricing.json](config/pricing.json) using USD per million tokens. The included `example-model` rates are fictional. Add the exact model identifier and applicable rates for your provider pricing before using live estimates. Prices can vary by model, context length, and service tier. This calculator assumes a single rate per token category.
+
+```json
+{
+  "your-model-id": {
+    "inputUsdPerMillion": 1,
+    "outputUsdPerMillion": 2,
+    "thinkingUsdPerMillion": 2
+  }
+}
+```
+
+The numbers above are examples. The API returns `estimatedCostUsd` when model rates and consistent usage counts are available. Cached input and tool-use usage are currently unsupported for cost estimation and return null. Cache hits have no new provider usage. The estimate excludes other charges.
+
+To calculate from a saved JSON file containing `model` and `usage`, run
+
+```sh
+npm run demo:cost -- usage.json
+```
+
+## AI evaluation
+
+The [dataset](evaluation/dataset.json) contains ten multiple-choice questions with reference answers and options. The runner validates each JSON answer and compares its index with the reference index. It reports accuracy over all cases, including failed responses in the denominator. This small question-answering benchmark measures answer selection and requires human review before drawing broader conclusions about model quality.
+
+```sh
+npm run demo:evaluation
+```
+
+For live evaluation, set `GEMINI_API_KEY` and an available `GEMINI_MODEL` in `.env`, then explicitly run
+
+```sh
+npm run demo:evaluation:live
+```
+
+This sends the dataset to Google and may incur charges. The runner reports valid outputs, correct answers, latency, and total tokens when reported. Mock mode uses a deterministic baseline to exercise the runner.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    Client --> Controller[NestJS controller]
+    Controller --> Validation[Request validation]
+    Validation -->|Invalid| Error[HTTP error]
+    Validation -->|Valid| Study[Study service]
+    Study --> Redis[(Redis)]
+    Redis -->|Valid HIT| Response[HTTP response]
+    Study -->|MISS or unavailable| Gemini[Gemini or mock]
+    Gemini --> Zod[Zod validation]
+    Zod -->|Invalid| Error
+    Zod -->|Valid| Write[Cache write if available]
+    Write --> Response
+```
+
+## Challenges
+
+- [ ] Add English language support.
+- [ ] Make the number of questions configurable.
+- [ ] Implement a rate limiter.
+- [ ] Add request coalescing to prevent cache stampedes.
+- [ ] Implement AI response evaluation with a factual grading rubric.
+- [ ] Build a simple frontend.
+- [ ] Compare different Gemini models.
+- [ ] Implement a question generation endpoint.

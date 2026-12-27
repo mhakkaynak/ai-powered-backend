@@ -21,6 +21,7 @@ export class StudyController {
           properties: {
             mock: { type: "boolean" },
             geminiCalled: { type: "boolean" },
+            estimatedCostUsd: { type: "number", nullable: true },
             tokenUsage: { type: "object", nullable: true },
             model: { type: "string" },
             cacheStatus: { type: "string", enum: ["HIT", "MISS", "BYPASS"] },

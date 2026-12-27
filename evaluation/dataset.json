@@ -1,0 +1,86 @@
+[
+  {
+    "notes": "Redis keys can expire after a time to live (TTL).",
+    "question": "What controls key expiry?",
+    "answer": "TTL",
+    "acceptedSummaryTerms": ["ttl", "yaşam süresi"],
+    "options": ["TTL", "HTTP status", "Disk size"],
+    "correctIndex": 0
+  },
+  {
+    "notes": "HTTP 404 indicates that a resource was not found.",
+    "question": "What does HTTP 404 mean?",
+    "answer": "Not found",
+    "acceptedSummaryTerms": ["bulunamadı", "not found"],
+    "options": ["Request succeeded", "Not found", "Server restarted"],
+    "correctIndex": 1
+  },
+  {
+    "notes": "A SQL transaction groups operations into one atomic unit.",
+    "question": "What groups operations atomically?",
+    "answer": "Transaction",
+    "acceptedSummaryTerms": ["transaction", "işlem", "transactionlar"],
+    "options": ["A DNS record", "An HTTP header", "Transaction"],
+    "correctIndex": 2
+  },
+  {
+    "notes": "A stack follows last in, first out (LIFO).",
+    "question": "What ordering does a stack use?",
+    "answer": "LIFO",
+    "acceptedSummaryTerms": ["lifo", "son giren ilk çıkar"],
+    "options": ["LIFO", "FIFO", "Random order"],
+    "correctIndex": 0
+  },
+  {
+    "notes": "A queue follows first in, first out (FIFO).",
+    "question": "What ordering does a queue use?",
+    "answer": "FIFO",
+    "acceptedSummaryTerms": ["fifo", "ilk giren ilk çıkar"],
+    "options": ["LIFO", "FIFO", "Random order"],
+    "correctIndex": 1
+  },
+  {
+    "notes": "TLS encrypts data in transit between endpoints.",
+    "question": "What protects data in transit?",
+    "answer": "TLS",
+    "acceptedSummaryTerms": ["tls"],
+    "options": ["HTTP 404", "DNS", "TLS"],
+    "correctIndex": 2
+  },
+  {
+    "notes": "A primary key uniquely identifies a row in a table.",
+    "question": "What uniquely identifies a row?",
+    "answer": "Primary key",
+    "acceptedSummaryTerms": ["primary key", "birincil anahtar"],
+    "options": ["Primary key", "Foreign key", "Table name"],
+    "correctIndex": 0
+  },
+  {
+    "notes": "DNS resolves domain names to IP addresses.",
+    "question": "What resolves domain names?",
+    "answer": "DNS",
+    "acceptedSummaryTerms": ["dns"],
+    "options": ["TLS", "DNS", "Redis"],
+    "correctIndex": 1
+  },
+  {
+    "notes": "A cache hit occurs when requested data is found in the cache.",
+    "question": "What is a cache hit?",
+    "answer": "Data found in cache",
+    "acceptedSummaryTerms": ["önbellekte bulun", "cache hit", "cache'de bulun"],
+    "options": [
+      "Data missing from cache",
+      "A network timeout",
+      "Data found in cache"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "notes": "Binary search requires sorted data and halves the search interval.",
+    "question": "What does binary search require?",
+    "answer": "Sorted data",
+    "acceptedSummaryTerms": ["sıralı", "sıralanmış", "sorted"],
+    "options": ["Sorted data", "Randomly ordered data", "A network connection"],
+    "correctIndex": 0
+  }
+]

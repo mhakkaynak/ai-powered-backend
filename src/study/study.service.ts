@@ -1,4 +1,5 @@
 import { Injectable } from "@nestjs/common";
+import { estimateCost } from "../shared/cost.js";
 import { env } from "../config.js";
 import { GeminiService } from "../gemini/gemini.service.js";
 import { RedisService } from "../redis/redis.service.js";
@@ -31,6 +32,9 @@ export class StudyService {
         geminiCalled: !cached && !env.MOCK_AI,
         model: env.MOCK_AI ? "mock" : env.GEMINI_MODEL,
         tokenUsage,
+        estimatedCostUsd: env.MOCK_AI
+          ? null
+          : estimateCost(env.GEMINI_MODEL, tokenUsage),
         mock: env.MOCK_AI,
       },
     };
