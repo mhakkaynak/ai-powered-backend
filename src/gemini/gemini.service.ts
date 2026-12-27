@@ -26,6 +26,7 @@ export class GeminiService {
           systemInstruction: instruction,
           responseMimeType: "application/json",
           responseJsonSchema: jsonSchema,
+          maxOutputTokens: env.GEMINI_MAX_OUTPUT_TOKENS,
           abortSignal: signal,
         },
       });

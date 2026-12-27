@@ -59,6 +59,7 @@ Set values in `.env` and restart the API after changes.
 | `GEMINI_API_KEY` | Empty | Required when mock mode is disabled |
 | `GEMINI_MODEL` | `gemini-3.8-flash` | Gemini model identifier |
 | `GEMINI_TIMEOUT_MS` | `20000` | Provider timeout in milliseconds |
+| `GEMINI_MAX_OUTPUT_TOKENS` | `2048` | Maximum generated output tokens |
 | `CACHE_TTL_SECONDS` | `60` | Redis cache lifetime in seconds |
 | `REDIS_URL` | `redis://127.0.0.1:6379` | Redis connection URL |
 | `PORT` | `3000` | Local HTTP port |

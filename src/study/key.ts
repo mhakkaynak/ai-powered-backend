@@ -7,6 +7,7 @@ export function cacheKey(notes: string) {
   const input = {
     notes,
     model: env.GEMINI_MODEL,
+    maxOutputTokens: env.GEMINI_MAX_OUTPUT_TOKENS,
     language,
     promptVersion,
     schemaVersion,

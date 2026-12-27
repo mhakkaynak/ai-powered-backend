@@ -12,6 +12,7 @@ const config = z
     GEMINI_API_KEY: z.string().trim().optional(),
     GEMINI_MODEL: z.string().trim().min(1).default("gemini-3.8-flash"),
     GEMINI_TIMEOUT_MS: positive.max(300000).default(20000),
+    GEMINI_MAX_OUTPUT_TOKENS: positive.default(2048),
     CACHE_TTL_SECONDS: positive.default(60),
     REDIS_URL: z
       .url({ protocol: /^rediss?$/ })
