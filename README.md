@@ -85,4 +85,3 @@ The lifecycle test uses a two-second cache TTL and temporary keys. Stop the loca
 ## Implementation
 
 The API validates input with NestJS and validates generated and cached JSON with Zod. Cache keys incorporate normalized notes and relevant generation settings and contract versions. Cache hits do not extend the TTL. Concurrent misses can trigger multiple provider calls.
-# ai-powered-backend

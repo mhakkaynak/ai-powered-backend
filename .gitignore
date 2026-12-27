@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env*
+!.env.example
+coverage/
+*.log
+.DS_Store
+
+# Local demo materials
+/demo/
+
+# Editor settings and local caches
+.vscode/
+.idea/
+*.tsbuildinfo
+.eslintcache
