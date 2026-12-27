@@ -34,8 +34,13 @@ export class GeminiService {
         raw: result.text ?? "",
         tokenUsage: result.usageMetadata ?? null,
       };
-    } catch {
-      if (signal.aborted) throw new GatewayTimeoutException("Gemini timeout");
+    } catch (error) {
+      if (error instanceof Error) {
+        console.error("Gemini error:", error.message);
+      }
+      if (signal.aborted) {
+        throw new GatewayTimeoutException("Gemini timeout");
+      }
       throw new BadGatewayException("Gemini request failed");
     }
   }
